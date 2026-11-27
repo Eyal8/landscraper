@@ -66,3 +66,8 @@ Still to do:
 - Store listing texts, App Privacy and Data safety.
 - App Store Connect submission. The build must use `real_ads=true`.
 - Open idea: free 360° movement instead of 4 directions. Not recommended (see the chat).
+
+
+## Privacy source backup — November 27, 2026
+
+Branch `codex/privacy-audit-backup-20261127` preserves only the reviewed iOS app-owned PrivacyInfo.xcprivacy (UserDefaults / CA92.1), its App target resource wiring, and this handoff. Unrelated local native/signing/documentation edits are excluded. Static plist/target checks passed; exact-package verification awaits a separately approved future build. The submitted build201 is unchanged. Owner direction: retain the current Apple review; no build, upload, withdrawal, resubmission, release, consent change or country change is authorized by this backup. The commit carries [skip ci] to prevent push-triggered builds.
