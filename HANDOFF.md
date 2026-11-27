@@ -1,5 +1,32 @@
 # Landscraper — handoff notes for an AI coding agent
 
+## Current owner decision — November 28, 2026: wait for Apple; manifest fix due next update
+
+**OPEN — carry the prepared iOS privacy manifest fix into the next authorized update. Do not close this task solely because Apple approves the current build.**
+
+The owner chose to leave the current Landscraper iOS 1.0 (201) submission in review, without withdrawal or replacement solely for this finding. Last verified on November 27: Waiting for Review, manual release selected. Store status was not rechecked for this documentation update.
+
+- **If Apple approves:** the owner's stated plan is to proceed with the approved version and include the prepared manifest correction in the next iOS update. The known omission remains open until a corrected package is distributed. This records a deliberate deferral; it does not establish an Apple exception or certify the submitted package compliant. Review approval does not add a manifest to build 201, and faster review of a later update is not guaranteed.
+- **If Apple rejects because of the missing declaration:** use the prepared correction for a replacement build and resubmission after the required owner authorization. Read any actual rejection before deciding its scope; do not assume an unrelated rejection requires rebuilding.
+- **Current execution scope:** documentation/source backup only. Do not build, upload, submit, distribute, withdraw/replace the review, change store settings or automatically release the app under this note. Those actions retain their existing owner approval gates. Preserve Analytics capability, consent choices, country availability and unrelated work.
+
+### Prepared correction and next-update checklist
+
+The retained, hash-verified submitted IPA 1.0 (201) lacks an app-owned `PrivacyInfo.xcprivacy`, despite `GamesPlugin.swift` reading the app's `UMP_consentModeValues` through `UserDefaults.standard`. Existing SDK manifests do not replace this app-owned declaration.
+
+The reviewed source correction is already available in commit [`8344f86807cf7334776dc1f7fe3e18a1e979789e`](https://github.com/Eyal8/landscraper/commit/8344f86807cf7334776dc1f7fe3e18a1e979789e), retained on [`codex/privacy-audit-backup-20261127`](https://github.com/Eyal8/landscraper/tree/codex/privacy-audit-backup-20261127):
+
+- `ios/App/App/PrivacyInfo.xcprivacy`: `NSPrivacyAccessedAPICategoryUserDefaults` / approved reason `CA92.1`, for this app's own preferences.
+- `ios/App/App.xcodeproj/project.pbxproj`: the manifest file reference, App group entry, build-file reference and App target Resources membership (four insertions). Preserve unrelated Xcode edits; the backup commit deliberately excludes them.
+
+Source plist/resource wiring checks passed previously; build 201 was not rebuilt or changed.
+
+- [ ] Include this exact reviewed correction in the next owner-authorized iOS update/replacement source checkpoint; do not lose it when reconciling the working tree.
+- [ ] Before that submission, verify the app-owned declaration and App target Resources membership, then verify `PrivacyInfo.xcprivacy` is actually present at the app-bundle root in the exact signed archive/exported IPA, with the expected UserDefaults/CA92.1 entry. Record actual version/build, source provenance and package hash in the existing release record. A source-only check is not a package pass.
+- [ ] Keep this finding OPEN through approval/release of the existing 201; close it only after the corrected package is verified and distributed. Record the corrected version/build here.
+
+This decision supersedes earlier recommendations to replace 201 immediately solely for this manifest omission. Other historical notes and unrelated release gates below remain as previously recorded.
+
 Landscraper: Draw & Conquer, by BENO74 Studios. Repo Eyal8/landscraper, bundle id `com.beno74.landscraper`. A 3D Xonix-style game for iOS and Android built with Capacitor 8, Three.js r128 and AdMob. The owner is Eyal. Keep replies short. Use no emoji in the app.
 
 ## Where the code lives
